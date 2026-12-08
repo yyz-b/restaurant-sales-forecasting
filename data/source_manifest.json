@@ -1,0 +1,80 @@
+{
+  "dataset": "Anonymous Transactional Dataset",
+  "version": 2,
+  "doi": "10.17632/kcgf45y24m.2",
+  "source_page": "https://data.mendeley.com/datasets/kcgf45y24m/2",
+  "download_date": "2026-12-06",
+  "published_date": "2026-01-21T14:42:31.800Z",
+  "license": "CC BY 4.0",
+  "license_url": "http://creativecommons.org/licenses/by/4.0",
+  "creators": [
+    "Mychael Maoeretz Engel",
+    "Ford Lumban Gaol",
+    "Aditya Kurniawan",
+    "Widodo Budiharto"
+  ],
+  "files": [
+    {
+      "filename": "Products.csv",
+      "path": "data/raw/Products.csv",
+      "bytes": 14976,
+      "sha256": "09e3d91530797fb0c2c5a214f5660a6e2235521b1cf332382343c75e7708d047",
+      "sha256_matches_published": true,
+      "rows": 96,
+      "columns": [
+        "ProductId",
+        "ProductName",
+        "Variant",
+        "Category",
+        "Price",
+        "Description"
+      ],
+      "delimiter": ",",
+      "download_url": "https://data.mendeley.com/public-files/datasets/kcgf45y24m/files/f7bc2906-5c36-4791-b84e-04ad26f7f80d/file_downloaded"
+    },
+    {
+      "filename": "Transactions.csv",
+      "path": "data/raw/Transactions.csv",
+      "bytes": 5412042,
+      "sha256": "36f2412969f8241e72b5f3eb395e5af13a7ba042de1e6ecdbe32bee23723ef90",
+      "sha256_matches_published": true,
+      "rows": 53820,
+      "columns": [
+        "Outlet",
+        "Date",
+        "Time",
+        "NetSales",
+        "Tax",
+        "TotalAmount",
+        "ReceiptNumber",
+        "Items",
+        "TotalItem",
+        "PaymentMethod",
+        "UseLoyaltyCard"
+      ],
+      "delimiter": ",",
+      "download_url": "https://data.mendeley.com/public-files/datasets/kcgf45y24m/files/37d9b41e-ef66-4e3d-af99-30e14722cc5e/file_downloaded",
+      "outlet_counts": {
+        "SHOP001": 26250,
+        "SHOP002": 10817,
+        "SHOP003": 16753
+      },
+      "date_examples": [
+        "2025-01-02",
+        "2025-01-03",
+        "2025-01-04",
+        "2025-01-05",
+        "2025-01-06"
+      ],
+      "sample_values": {
+        "Date": "2025-01-02",
+        "Time": "07:01:05",
+        "NetSales": "20720.721",
+        "TotalAmount": "23000",
+        "ReceiptNumber": "SHOP001JAN2500001"
+      }
+    }
+  ],
+  "total_data_bytes": 5427018,
+  "raw_files_modified": false
+}
