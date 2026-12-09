@@ -1,0 +1,789 @@
+{
+  "manifest_verification": {
+    "Products.csv": {
+      "exists": true,
+      "size_bytes": 14976,
+      "size_matches_manifest": true,
+      "sha256_matches_manifest": true
+    },
+    "Transactions.csv": {
+      "exists": true,
+      "size_bytes": 5412042,
+      "size_matches_manifest": true,
+      "sha256_matches_manifest": true
+    }
+  },
+  "transactions_shape": {
+    "rows": 53820,
+    "cols": 11,
+    "columns": [
+      "Outlet",
+      "Date",
+      "Time",
+      "NetSales",
+      "Tax",
+      "TotalAmount",
+      "ReceiptNumber",
+      "Items",
+      "TotalItem",
+      "PaymentMethod",
+      "UseLoyaltyCard"
+    ]
+  },
+  "products_shape": {
+    "rows": 96,
+    "cols": 6,
+    "columns": [
+      "ProductId",
+      "ProductName",
+      "Variant",
+      "Category",
+      "Price",
+      "Description"
+    ]
+  },
+  "missing_values": {
+    "transactions": {
+      "Outlet": 0,
+      "Date": 0,
+      "Time": 0,
+      "NetSales": 0,
+      "Tax": 0,
+      "TotalAmount": 0,
+      "ReceiptNumber": 0,
+      "Items": 0,
+      "TotalItem": 0,
+      "PaymentMethod": 0,
+      "UseLoyaltyCard": 0
+    },
+    "products": {
+      "ProductId": 0,
+      "ProductName": 0,
+      "Variant": 0,
+      "Category": 0,
+      "Price": 0,
+      "Description": 0
+    }
+  },
+  "whitespace_issues": {},
+  "datetime_format_audit": {
+    "non_iso_date_rows": 0,
+    "non_hms_time_rows": 0,
+    "invalid_datetime_rows": 0
+  },
+  "uniqueness_audit": {
+    "exact_duplicate_rows_involved": 0,
+    "exact_duplicate_excess_rows": 0,
+    "outlet_receipt_dup_rows_involved": 0,
+    "outlet_receipt_dup_unique_keys": 0,
+    "receipt_only_dup_rows_involved": 0,
+    "outlet_receipt_dup_samples": []
+  },
+  "accounting_identity": {
+    "net_sales_sum": 1184933340.536,
+    "tax_sum": 130342659.464,
+    "total_amount_sum": 1315276000.0,
+    "max_abs_diff_net_plus_tax_minus_total": 0.0,
+    "rows_with_abs_diff_gt_0_01": 0,
+    "rows_with_abs_diff_gt_1_00": 0,
+    "tax_rate_quantiles": {
+      "0.0": 0.11,
+      "0.01": 0.11,
+      "0.05": 0.11,
+      "0.5": 0.11,
+      "0.95": 0.11,
+      "0.99": 0.11,
+      "1.0": 0.11
+    },
+    "diff_gt_1_samples": []
+  },
+  "numeric_audit": {
+    "NetSales": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p25": 18018.018,
+      "median": 20720.721,
+      "mean": 22016.5987,
+      "p75": 27027.027,
+      "p95": 43243.243,
+      "p99": 48648.649,
+      "p995": 54054.054,
+      "max": 54054.054,
+      "count_lt_0": 0,
+      "count_eq_0": 1733,
+      "count_gt_upper_iqr": 4242,
+      "upper_iqr_threshold": 40540.5405
+    },
+    "Tax": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p25": 1981.982,
+      "median": 2279.279,
+      "mean": 2421.8257,
+      "p75": 2972.973,
+      "p95": 4756.757,
+      "p99": 5351.351,
+      "p995": 5945.946,
+      "max": 5945.946,
+      "count_lt_0": 0,
+      "count_eq_0": 1733,
+      "count_gt_upper_iqr": 3777,
+      "upper_iqr_threshold": 4459.4595
+    },
+    "TotalAmount": {
+      "min": 0.0,
+      "p01": 0.0,
+      "p25": 20000.0,
+      "median": 23000.0,
+      "mean": 24438.4244,
+      "p75": 30000.0,
+      "p95": 48000.0,
+      "p99": 54000.0,
+      "p995": 60000.0,
+      "max": 60000.0,
+      "count_lt_0": 0,
+      "count_eq_0": 1733,
+      "count_gt_upper_iqr": 3777,
+      "upper_iqr_threshold": 45000.0
+    },
+    "TotalItem": {
+      "min": 1.0,
+      "p01": 1.0,
+      "p25": 1.0,
+      "median": 1.0,
+      "mean": 1.1515,
+      "p75": 1.0,
+      "p95": 2.0,
+      "p99": 2.0,
+      "p995": 2.0,
+      "max": 2.0,
+      "count_lt_0": 0,
+      "count_eq_0": 0,
+      "count_gt_upper_iqr": 8153,
+      "upper_iqr_threshold": 1.0
+    }
+  },
+  "zero_or_neg_samples": [
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-02",
+      "Time": "10:37:45",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500013",
+      "Items": "Cappuccino (Hot Houseblend)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-02",
+      "Time": "10:59:44",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500016",
+      "Items": "Friendly Coffee (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-02",
+      "Time": "13:58:16",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500038",
+      "Items": "Cappuccino (Ice Houseblend)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-02",
+      "Time": "14:35:33",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500025",
+      "Items": "Not Tiramisu Latte (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-02",
+      "Time": "14:38:03",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500019",
+      "Items": "Waffle",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-02",
+      "Time": "15:11:35",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500026",
+      "Items": "WHITE",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-02",
+      "Time": "20:05:33",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500048",
+      "Items": "Biru",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-02",
+      "Time": "22:32:08",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500050",
+      "Items": "Vanilla Latte (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-03",
+      "Time": "07:22:13",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500053",
+      "Items": "Friendly Coffee (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-03",
+      "Time": "08:49:19",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500092",
+      "Items": "Friendly Coffee (Ice double shot)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-03",
+      "Time": "11:52:25",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500118",
+      "Items": "Chocolate (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-03",
+      "Time": "12:57:36",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500077",
+      "Items": "Candy Latte (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-03",
+      "Time": "14:43:01",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500067",
+      "Items": "Cappuccino (Hot Houseblend)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-03",
+      "Time": "17:49:46",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500103",
+      "Items": "Vanilla Latte (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-03",
+      "Time": "20:58:54",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500173",
+      "Items": "Green Thai Tea (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-03",
+      "Time": "21:48:38",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500178",
+      "Items": "Black Rice (Hot)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-03",
+      "Time": "22:06:24",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500128",
+      "Items": "Berry Cake",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-03",
+      "Time": "22:51:14",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500183",
+      "Items": "Matcha Espresso",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-04",
+      "Time": "10:12:31",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500138",
+      "Items": "Thai Tea (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-04",
+      "Time": "10:30:44",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500203",
+      "Items": "Apple Pie Latte (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-04",
+      "Time": "17:10:22",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500246",
+      "Items": "Creamy Klepon",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-04",
+      "Time": "18:13:06",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500169",
+      "Items": "Butterscotch Latte (Gedhe)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-01-04",
+      "Time": "19:06:33",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP003JAN2500170",
+      "Items": "Black Rice (Ice)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-01-04",
+      "Time": "20:07:53",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP002JAN2500099",
+      "Items": "Not Tiramisu Latte",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-01-04",
+      "Time": "20:56:08",
+      "NetSales": 0.0,
+      "Tax": 0.0,
+      "TotalAmount": 0,
+      "ReceiptNumber": "SHOP001JAN2500270",
+      "Items": "Chocolate (Ice)",
+      "TotalItem": 1,
+      "PaymentMethod": "Cash",
+      "UseLoyaltyCard": 1
+    }
+  ],
+  "top_15_net_sales_transactions": [
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-03-25",
+      "Time": "11:11:08",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP002MAR2500849",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-02-21",
+      "Time": "08:25:31",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001FEB2502132",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-08-12",
+      "Time": "21:33:25",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001AUG2501082",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-08-13",
+      "Time": "11:02:28",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP002AUG2500445",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-06-14",
+      "Time": "19:22:40",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001JUN2501556",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-06-14",
+      "Time": "19:00:51",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001JUN2501548",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-02-05",
+      "Time": "18:37:46",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP003FEB2500333",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-09-29",
+      "Time": "21:11:16",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP002SEP2501023",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-09-07",
+      "Time": "09:13:27",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001SEP2500566",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-05-06",
+      "Time": "17:49:55",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP002MAY2500186",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-09-09",
+      "Time": "15:15:33",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001SEP2500745",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP002",
+      "Date": "2025-05-02",
+      "Time": "20:16:46",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP002MAY2500060",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-02-21",
+      "Time": "18:01:05",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP003FEB2501464",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP003",
+      "Date": "2025-08-11",
+      "Time": "19:17:15",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP003AUG2500736",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    },
+    {
+      "Outlet": "SHOP001",
+      "Date": "2025-06-15",
+      "Time": "19:54:22",
+      "NetSales": 54054.054,
+      "Tax": 5945.946,
+      "TotalAmount": 60000,
+      "ReceiptNumber": "SHOP001JUN2501697",
+      "TotalItem": 2,
+      "PaymentMethod": "BCA"
+    }
+  ],
+  "date_coverage_and_gaps": {
+    "global_min_date": "2025-01-02",
+    "global_max_date": "2025-09-30",
+    "global_calendar_days": 272,
+    "all_outlets_simultaneously_missing_count": 0,
+    "all_outlets_simultaneously_missing_dates": [],
+    "any_outlet_missing_count": 0,
+    "per_outlet": {
+      "SHOP001": {
+        "row_count": 26250,
+        "min_date": "2025-01-02",
+        "max_date": "2025-09-30",
+        "own_calendar_days": 272,
+        "observed_active_days": 272,
+        "missing_days_within_own_span": 0,
+        "missing_dates_within_own_span": [],
+        "missing_days_within_global_span": 0,
+        "missing_dates_within_global_span": []
+      },
+      "SHOP002": {
+        "row_count": 10817,
+        "min_date": "2025-01-02",
+        "max_date": "2025-09-30",
+        "own_calendar_days": 272,
+        "observed_active_days": 272,
+        "missing_days_within_own_span": 0,
+        "missing_dates_within_own_span": [],
+        "missing_days_within_global_span": 0,
+        "missing_dates_within_global_span": []
+      },
+      "SHOP003": {
+        "row_count": 16753,
+        "min_date": "2025-01-02",
+        "max_date": "2025-09-30",
+        "own_calendar_days": 272,
+        "observed_active_days": 272,
+        "missing_days_within_own_span": 0,
+        "missing_dates_within_own_span": [],
+        "missing_days_within_global_span": 0,
+        "missing_dates_within_global_span": []
+      }
+    }
+  },
+  "categorical_distributions": {
+    "Outlet": {
+      "SHOP001": 26250,
+      "SHOP003": 16753,
+      "SHOP002": 10817
+    },
+    "PaymentMethod": {
+      "BCA": 42805,
+      "Cash": 10913,
+      "GoFood": 102
+    },
+    "UseLoyaltyCard": {
+      "0": 52087,
+      "1": 1733
+    },
+    "loyalty_zero_sales_crosstab": {
+      "net_sales_eq_0_and_loyalty_1": 1733,
+      "net_sales_eq_0_and_loyalty_0": 0,
+      "net_sales_gt_0_and_loyalty_1": 0,
+      "net_sales_gt_0_and_loyalty_0": 52087,
+      "zero_sales_payment_methods": {
+        "Cash": 1733
+      },
+      "zero_sales_by_outlet": {
+        "SHOP001": 765,
+        "SHOP003": 562,
+        "SHOP002": 406
+      }
+    },
+    "receipt_pattern_invalid_rows": 0,
+    "non_thousand_total_amount_rows": 0,
+    "catalog_typo_houesblend_rows": 686,
+    "hour_range": {
+      "min_hour": 7,
+      "max_hour": 22,
+      "hourly_counts": {
+        "7": 2313,
+        "8": 2330,
+        "9": 3376,
+        "10": 3150,
+        "11": 3195,
+        "12": 3258,
+        "13": 3233,
+        "14": 3066,
+        "15": 3160,
+        "16": 3268,
+        "17": 3879,
+        "18": 3857,
+        "19": 3895,
+        "20": 3981,
+        "21": 3887,
+        "22": 3972
+      }
+    }
+  },
+  "products_audit": {
+    "products_rows": 96,
+    "unique_product_names": 70,
+    "categories": {
+      "Coffee": 34,
+      "Menu Gedhe": 19,
+      "Other": 15,
+      "Tea": 13,
+      "Snacks": 9,
+      "Add on": 6
+    },
+    "zero_price_products": [
+      {
+        "ProductId": 1,
+        "ProductName": "Add on Aren",
+        "Category": "Add on",
+        "Price": 0
+      },
+      {
+        "ProductId": 2,
+        "ProductName": "Add on Simple Syrup",
+        "Category": "Add on",
+        "Price": 0
+      }
+    ],
+    "total_parsed_item_tokens": 61973,
+    "exact_normalized_matched_tokens": 61973,
+    "token_match_rate": 1.0,
+    "rows_where_comma_split_differs_from_TotalItem": 0,
+    "top_15_unmatched_tokens": []
+  }
+}

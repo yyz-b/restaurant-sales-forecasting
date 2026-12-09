@@ -1,0 +1,132 @@
+{
+  "data_version": "v1.0.0",
+  "generated_at_utc": "2026-12-08T14:53:28.466812+00:00",
+  "currency_unit": "IDR",
+  "raw_total_rows": 53820,
+  "clean_total_rows": 53820,
+  "total_rows_dropped": 0,
+  "paid_transactions": 52087,
+  "loyalty_redemption_transactions": 1733,
+  "raw_net_sales_sum_idr": 1184933340.536,
+  "clean_net_sales_sum_idr": 1184933340.536,
+  "clean_tax_sum_idr": 130342659.464,
+  "clean_total_amount_sum_idr": 1315276000.0,
+  "reconciliation_diff_idr": 0.0,
+  "steps": [
+    {
+      "step_id": "S1_schema_and_datetime",
+      "title": "字段规范化、显式时间解析与空值检查",
+      "rows_before": 53820,
+      "rows_after": 53820,
+      "delta_rows": 0,
+      "net_sales_before": 1184933340.536,
+      "net_sales_after": 1184933340.536,
+      "delta_net_sales": 0.0,
+      "rationale": "按显式格式 %Y-%m-%d %H:%M:%S 解析交易当地时间戳，校验核心数值与主键字段无缺失。",
+      "details": {
+        "invalid_rows_dropped": 0
+      }
+    },
+    {
+      "step_id": "S2_uniqueness_check",
+      "title": "主键 (Outlet, ReceiptNumber) 唯一性核验与去重",
+      "rows_before": 53820,
+      "rows_after": 53820,
+      "delta_rows": 0,
+      "net_sales_before": 1184933340.536,
+      "net_sales_after": 1184933340.536,
+      "delta_net_sales": 0.0,
+      "rationale": "确保每笔 POS 小票仅计入一次，杜绝商品展开或重复导入导致的金额重复累加。",
+      "details": {
+        "exact_duplicates_dropped": 0,
+        "key_duplicates_dropped": 0
+      }
+    },
+    {
+      "step_id": "S3_accounting_and_sign",
+      "title": "会计勾稽关系 (NetSales + Tax == TotalAmount) 与负值核查",
+      "rows_before": 53820,
+      "rows_after": 53820,
+      "delta_rows": 0,
+      "net_sales_before": 1184933340.536,
+      "net_sales_after": 1184933340.536,
+      "delta_net_sales": 0.0,
+      "rationale": "核验每笔交易满足印尼 11% 增值税勾稽关系且不存在未说明负值；实测最大绝对误差为 0.0 IDR，无负值记录。",
+      "details": {
+        "max_abs_accounting_error_idr": 0.0,
+        "rows_flagged_and_dropped": 0
+      }
+    },
+    {
+      "step_id": "S4_zero_sales_loyalty_tagging",
+      "title": "零元交易业务语义甄别与标记（保留会员兑换单）",
+      "rows_before": 53820,
+      "rows_after": 53820,
+      "delta_rows": 0,
+      "net_sales_before": 1184933340.536,
+      "net_sales_after": 1184933340.536,
+      "delta_net_sales": 0.0,
+      "rationale": "核验确认全部 1,733 笔 NetSales=0 订单与 UseLoyaltyCard=1 呈 100% 一一对应，属真实会员积分兑换单；予以保留并拆分标注 paid_receipt_count 与 loyalty_redemption_count，不歪曲净销售额且保留完整客单量信息。",
+      "details": {
+        "loyalty_redemption_rows_retained": 1733,
+        "paid_transaction_rows": 52087,
+        "unexplained_zero_rows_dropped": 0
+      }
+    },
+    {
+      "step_id": "S5_extreme_value_audit",
+      "title": "单笔与单日极端值审计（非破坏性核验）",
+      "rows_before": 53820,
+      "rows_after": 53820,
+      "delta_rows": 0,
+      "net_sales_before": 1184933340.536,
+      "net_sales_after": 1184933340.536,
+      "delta_net_sales": 0.0,
+      "rationale": "最高单笔净销售额为 54,054.054 IDR（含税 60,000 IDR，对应 2 杯 30,000 IDR 大杯饮品），完全符合正常咖啡门店定价，不存在传感器/录入级极端脏值，因此不执行盲目删行或截断以保留真实经营高峰信号。",
+      "details": {
+        "max_tx_net_sales_idr": 54054.054,
+        "max_tx_total_amount_idr": 60000.0,
+        "rows_removed_as_outliers": 0
+      }
+    }
+  ],
+  "per_outlet": {
+    "SHOP001": {
+      "raw_rows": 26250,
+      "clean_rows": 26250,
+      "paid_rows": 25485,
+      "loyalty_redemption_rows": 765,
+      "loyalty_share_pct": 2.91,
+      "raw_net_sales_idr": 580277481.028,
+      "clean_net_sales_idr": 580277481.028,
+      "clean_total_amount_idr": 644108000.0
+    },
+    "SHOP002": {
+      "raw_rows": 10817,
+      "clean_rows": 10817,
+      "paid_rows": 10411,
+      "loyalty_redemption_rows": 406,
+      "loyalty_share_pct": 3.75,
+      "raw_net_sales_idr": 235733334.767,
+      "clean_net_sales_idr": 235733334.767,
+      "clean_total_amount_idr": 261664000.0
+    },
+    "SHOP003": {
+      "raw_rows": 16753,
+      "clean_rows": 16753,
+      "paid_rows": 16191,
+      "loyalty_redemption_rows": 562,
+      "loyalty_share_pct": 3.35,
+      "raw_net_sales_idr": 368922524.741,
+      "clean_net_sales_idr": 368922524.741,
+      "clean_total_amount_idr": 409504000.0
+    }
+  },
+  "daily_aggregation_reconciliation": {
+    "daily_rows": 816,
+    "clean_tx_net_sales_sum_idr": 1184933340.536,
+    "daily_net_sales_sum_idr": 1184933340.536,
+    "abs_diff_idr": 0.0,
+    "reconciled": true
+  }
+}

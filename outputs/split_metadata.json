@@ -1,0 +1,93 @@
+{
+  "data_version": "v1.0.0",
+  "currency_unit": "IDR",
+  "total_calendar_days": 272,
+  "ratios_target": {
+    "train": 0.7,
+    "valid": 0.15,
+    "test": 0.15
+  },
+  "ratios_actual": {
+    "train": 0.6985,
+    "valid": 0.1507,
+    "test": 0.1507
+  },
+  "day_counts": {
+    "train": 190,
+    "valid": 41,
+    "test": 41
+  },
+  "boundaries": {
+    "train_start": "2025-01-02",
+    "train_end": "2025-07-10",
+    "valid_start": "2025-07-11",
+    "valid_end": "2025-08-20",
+    "test_start": "2025-08-21",
+    "test_end": "2025-09-30"
+  },
+  "per_outlet": {
+    "SHOP001": {
+      "total_days": 272,
+      "observed_days": 272,
+      "missing_or_closed_days": 0,
+      "split_total_days": {
+        "train": 190,
+        "valid": 41,
+        "test": 41
+      },
+      "split_core_eligible_days": {
+        "train": 183,
+        "valid": 41,
+        "test": 41
+      },
+      "split_extended_eligible_days": {
+        "train": 176,
+        "valid": 41,
+        "test": 41
+      },
+      "train_p75_reference_idr": 2329729.7423
+    },
+    "SHOP002": {
+      "total_days": 272,
+      "observed_days": 272,
+      "missing_or_closed_days": 0,
+      "split_total_days": {
+        "train": 190,
+        "valid": 41,
+        "test": 41
+      },
+      "split_core_eligible_days": {
+        "train": 183,
+        "valid": 41,
+        "test": 41
+      },
+      "split_extended_eligible_days": {
+        "train": 176,
+        "valid": 41,
+        "test": 41
+      },
+      "train_p75_reference_idr": 1023423.429
+    },
+    "SHOP003": {
+      "total_days": 272,
+      "observed_days": 272,
+      "missing_or_closed_days": 0,
+      "split_total_days": {
+        "train": 190,
+        "valid": 41,
+        "test": 41
+      },
+      "split_core_eligible_days": {
+        "train": 183,
+        "valid": 41,
+        "test": 41
+      },
+      "split_extended_eligible_days": {
+        "train": 176,
+        "valid": 41,
+        "test": 41
+      },
+      "train_p75_reference_idr": 1638963.976
+    }
+  }
+}
