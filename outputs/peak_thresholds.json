@@ -1,0 +1,14 @@
+{
+  "version": "peak-p75-v1",
+  "data_version": "v1.0.0",
+  "source_sha256": "f166438229348e7b2d3f92514d27f9520561f1ee9d6b71c39cac174f32a1e28a",
+  "definition": "training observed days, linear 75th percentile; peak if sales >= threshold",
+  "currency": "IDR",
+  "train_start": "2025-01-02",
+  "train_end": "2025-07-10",
+  "thresholds": {
+    "SHOP001": 2329729.74225,
+    "SHOP002": 1023423.429,
+    "SHOP003": 1638963.976
+  }
+}
