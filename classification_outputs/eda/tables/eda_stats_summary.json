@@ -1,0 +1,376 @@
+{
+  "fig1_trend_stats": {
+    "SHOP001": {
+      "overall_mean_idr": 2133373.09,
+      "overall_std_idr": 319357.65,
+      "cv_pct": 14.97,
+      "min_idr": 1480180.19,
+      "min_date": "2025-09-08",
+      "max_idr": 2935135.15,
+      "max_date": "2025-06-15",
+      "split_mean_idr": {
+        "train": 2143712.67,
+        "valid": 2214766.0,
+        "test": 2004065.05
+      },
+      "linear_trend_slope_idr_per_day": 213.6,
+      "linear_trend_r": 0.0526,
+      "linear_trend_p": 0.38739639729151876
+    },
+    "SHOP002": {
+      "overall_mean_idr": 866666.67,
+      "overall_std_idr": 267604.86,
+      "cv_pct": 30.88,
+      "min_idr": 300000.0,
+      "min_date": "2025-04-30",
+      "max_idr": 1661261.27,
+      "max_date": "2025-06-17",
+      "split_mean_idr": {
+        "train": 859431.02,
+        "valid": 1000285.66,
+        "test": 766578.78
+      },
+      "linear_trend_slope_idr_per_day": 691.87,
+      "linear_trend_r": 0.2034,
+      "linear_trend_p": 0.0007405937662040057
+    },
+    "SHOP003": {
+      "overall_mean_idr": 1356332.81,
+      "overall_std_idr": 354539.03,
+      "cv_pct": 26.14,
+      "min_idr": 462162.16,
+      "min_date": "2025-04-06",
+      "max_idr": 2063063.08,
+      "max_date": "2025-03-23",
+      "split_mean_idr": {
+        "train": 1334442.87,
+        "valid": 1494506.71,
+        "test": 1319600.1
+      },
+      "linear_trend_slope_idr_per_day": 397.85,
+      "linear_trend_r": 0.0883,
+      "linear_trend_p": 0.14651000845794296
+    }
+  },
+  "fig2_cleaning_stats": {
+    "SHOP001": {
+      "raw_rows": 26250,
+      "clean_rows": 26250,
+      "paid_rows": 25485,
+      "loyalty_redemption_rows": 765,
+      "loyalty_share_pct": 2.91,
+      "raw_net_sales_idr": 580277481.028,
+      "clean_net_sales_idr": 580277481.028,
+      "clean_total_amount_idr": 644108000.0
+    },
+    "SHOP002": {
+      "raw_rows": 10817,
+      "clean_rows": 10817,
+      "paid_rows": 10411,
+      "loyalty_redemption_rows": 406,
+      "loyalty_share_pct": 3.75,
+      "raw_net_sales_idr": 235733334.767,
+      "clean_net_sales_idr": 235733334.767,
+      "clean_total_amount_idr": 261664000.0
+    },
+    "SHOP003": {
+      "raw_rows": 16753,
+      "clean_rows": 16753,
+      "paid_rows": 16191,
+      "loyalty_redemption_rows": 562,
+      "loyalty_share_pct": 3.35,
+      "raw_net_sales_idr": 368922524.741,
+      "clean_net_sales_idr": 368922524.741,
+      "clean_total_amount_idr": 409504000.0
+    }
+  },
+  "fig3_weekday_stats": {
+    "SHOP001": {
+      "kruskal_wallis_H": 2.0918,
+      "kruskal_wallis_p": 0.9110667610115422,
+      "mann_whitney_U_weekend_vs_weekday": 7546.5,
+      "mann_whitney_p": 0.9741667396447643,
+      "weekday_mean_idr": 2130184.84,
+      "weekend_mean_idr": 2141302.85,
+      "weekday_median_idr": 2110810.82,
+      "weekend_median_idr": 2106756.77,
+      "weekend_mean_lift_pct": 0.52,
+      "weekend_median_lift_pct": -0.19
+    },
+    "SHOP002": {
+      "kruskal_wallis_H": 2.2402,
+      "kruskal_wallis_p": 0.8963386305522163,
+      "mann_whitney_U_weekend_vs_weekday": 7215.5,
+      "mann_whitney_p": 0.5508234794642548,
+      "weekday_mean_idr": 874240.74,
+      "weekend_mean_idr": 847828.6,
+      "weekday_median_idr": 832432.44,
+      "weekend_median_idr": 801351.36,
+      "weekend_mean_lift_pct": -3.02,
+      "weekend_median_lift_pct": -3.73
+    },
+    "SHOP003": {
+      "kruskal_wallis_H": 5.3407,
+      "kruskal_wallis_p": 0.5009132052228649,
+      "mann_whitney_U_weekend_vs_weekday": 7554.5,
+      "mann_whitney_p": 0.9850421663848486,
+      "weekday_mean_idr": 1355767.63,
+      "weekend_mean_idr": 1357738.52,
+      "weekday_median_idr": 1397297.3,
+      "weekend_median_idr": 1419819.83,
+      "weekend_mean_lift_pct": 0.15,
+      "weekend_median_lift_pct": 1.61
+    }
+  },
+  "fig4_hourly_stats": {
+    "SHOP001": {
+      "peak_hour": 20,
+      "peak_hour_avg_sales_k_idr": 154.14,
+      "lowest_hour": 10,
+      "lowest_hour_avg_sales_k_idr": 113.25,
+      "zero_activity_weekday_hour_cells": 0,
+      "evening_share_17_22_pct": 42.28,
+      "morning_share_07_11_pct": 29.81
+    },
+    "SHOP002": {
+      "peak_hour": 22,
+      "peak_hour_avg_sales_k_idr": 64.82,
+      "lowest_hour": 14,
+      "lowest_hour_avg_sales_k_idr": 47.01,
+      "zero_activity_weekday_hour_cells": 0,
+      "evening_share_17_22_pct": 42.06,
+      "morning_share_07_11_pct": 30.0
+    },
+    "SHOP003": {
+      "peak_hour": 20,
+      "peak_hour_avg_sales_k_idr": 110.98,
+      "lowest_hour": 7,
+      "lowest_hour_avg_sales_k_idr": 0.0,
+      "zero_activity_weekday_hour_cells": 14,
+      "evening_share_17_22_pct": 46.62,
+      "morning_share_07_11_pct": 19.8
+    }
+  },
+  "fig5_distribution_stats": {
+    "SHOP001": {
+      "mean_idr": 2133373.09,
+      "median_idr": 2110810.82,
+      "skewness": 0.357,
+      "excess_kurtosis": -0.2813,
+      "shapiro_W": 0.9833,
+      "shapiro_p": 0.002927972663964504,
+      "train_p75_idr": 2329729.74,
+      "pct_ge_train_p75_by_split": {
+        "train": 25.26,
+        "valid": 31.71,
+        "test": 9.76
+      }
+    },
+    "SHOP002": {
+      "mean_idr": 866666.67,
+      "median_idr": 820270.27,
+      "skewness": 0.6868,
+      "excess_kurtosis": 0.0378,
+      "shapiro_W": 0.9611,
+      "shapiro_p": 1.077247443356717e-06,
+      "train_p75_idr": 1023423.43,
+      "pct_ge_train_p75_by_split": {
+        "train": 25.26,
+        "valid": 46.34,
+        "test": 4.88
+      }
+    },
+    "SHOP003": {
+      "mean_idr": 1356332.81,
+      "median_idr": 1399099.11,
+      "skewness": -0.5348,
+      "excess_kurtosis": -0.0756,
+      "shapiro_W": 0.9693,
+      "shapiro_p": 1.4301834773815718e-05,
+      "train_p75_idr": 1638963.98,
+      "pct_ge_train_p75_by_split": {
+        "train": 25.26,
+        "valid": 26.83,
+        "test": 4.88
+      }
+    }
+  },
+  "fig6_acf_and_corr_stats": {
+    "train_acf_lags_1_14": {
+      "SHOP001": {
+        "lag_1": 0.5881,
+        "lag_2": 0.4336,
+        "lag_3": 0.4457,
+        "lag_4": 0.4551,
+        "lag_5": 0.4279,
+        "lag_6": 0.4061,
+        "lag_7": 0.3537,
+        "lag_8": 0.4034,
+        "lag_9": 0.3705,
+        "lag_10": 0.3145,
+        "lag_11": 0.255,
+        "lag_12": 0.2023,
+        "lag_13": 0.2512,
+        "lag_14": 0.2456
+      },
+      "SHOP002": {
+        "lag_1": 0.6034,
+        "lag_2": 0.5604,
+        "lag_3": 0.6055,
+        "lag_4": 0.5956,
+        "lag_5": 0.5723,
+        "lag_6": 0.5494,
+        "lag_7": 0.5685,
+        "lag_8": 0.5684,
+        "lag_9": 0.5372,
+        "lag_10": 0.5109,
+        "lag_11": 0.5221,
+        "lag_12": 0.5539,
+        "lag_13": 0.5027,
+        "lag_14": 0.4931
+      },
+      "SHOP003": {
+        "lag_1": 0.6799,
+        "lag_2": 0.6601,
+        "lag_3": 0.6428,
+        "lag_4": 0.6025,
+        "lag_5": 0.5792,
+        "lag_6": 0.4981,
+        "lag_7": 0.4791,
+        "lag_8": 0.5018,
+        "lag_9": 0.432,
+        "lag_10": 0.4281,
+        "lag_11": 0.435,
+        "lag_12": 0.3915,
+        "lag_13": 0.3975,
+        "lag_14": 0.3897
+      }
+    },
+    "within_outlet_train_corr_with_target": {
+      "SHOP001": {
+        "sales_lag_1": 0.6063,
+        "sales_lag_7": 0.3534,
+        "sales_mean_7_past": 0.6,
+        "sales_std_7_past": 0.1553,
+        "sales_lag_14": 0.2456,
+        "sales_mean_14_past": 0.5394,
+        "receipts_lag_1": 0.6036,
+        "receipts_lag_7": 0.4249,
+        "is_weekend": 0.0025
+      },
+      "SHOP002": {
+        "sales_lag_1": 0.621,
+        "sales_lag_7": 0.577,
+        "sales_mean_7_past": 0.7353,
+        "sales_std_7_past": 0.4123,
+        "sales_lag_14": 0.4931,
+        "sales_mean_14_past": 0.7352,
+        "receipts_lag_1": 0.6365,
+        "receipts_lag_7": 0.616,
+        "is_weekend": -0.0589
+      },
+      "SHOP003": {
+        "sales_lag_1": 0.695,
+        "sales_lag_7": 0.4816,
+        "sales_mean_7_past": 0.7188,
+        "sales_std_7_past": -0.0182,
+        "sales_lag_14": 0.3897,
+        "sales_mean_14_past": 0.661,
+        "receipts_lag_1": 0.7185,
+        "receipts_lag_7": 0.5241,
+        "is_weekend": -0.0069
+      }
+    },
+    "pooled_train_corr_with_target": {
+      "sales_lag_1": 0.8975,
+      "sales_lag_7": 0.8436,
+      "sales_mean_7_past": 0.9175,
+      "sales_std_7_past": 0.2726,
+      "sales_lag_14": 0.8182,
+      "sales_mean_14_past": 0.9082,
+      "receipts_lag_1": 0.9016,
+      "receipts_lag_7": 0.8582,
+      "is_weekend": -0.0098
+    }
+  },
+  "fig7_product_and_payment_stats": {
+    "total_item_units": 61973,
+    "category_units": {
+      "Add on": 2649,
+      "Snacks": 5832,
+      "Tea": 8494,
+      "Other": 9995,
+      "Menu Gedhe": 12581,
+      "Coffee": 22422
+    },
+    "top10_products": [
+      {
+        "category": "Coffee",
+        "product_name": "Friendly Coffee",
+        "total_units": 2721
+      },
+      {
+        "category": "Coffee",
+        "product_name": "Americano",
+        "total_units": 2666
+      },
+      {
+        "category": "Coffee",
+        "product_name": "Basic Latte",
+        "total_units": 2588
+      },
+      {
+        "category": "Coffee",
+        "product_name": "Cappuccino",
+        "total_units": 2552
+      },
+      {
+        "category": "Menu Gedhe",
+        "product_name": "WHITE",
+        "total_units": 2025
+      },
+      {
+        "category": "Menu Gedhe",
+        "product_name": "BLACK",
+        "total_units": 1982
+      },
+      {
+        "category": "Tea",
+        "product_name": "Jasmine",
+        "total_units": 1392
+      },
+      {
+        "category": "Other",
+        "product_name": "Chocolate",
+        "total_units": 1376
+      },
+      {
+        "category": "Coffee",
+        "product_name": "Happy Moca",
+        "total_units": 1344
+      },
+      {
+        "category": "Other",
+        "product_name": "Black Rice",
+        "total_units": 1320
+      }
+    ],
+    "payment_share_pct_by_outlet": {
+      "SHOP001": {
+        "BCA": 79.82,
+        "Cash": 19.99,
+        "GoFood": 0.18
+      },
+      "SHOP002": {
+        "BCA": 79.16,
+        "Cash": 20.69,
+        "GoFood": 0.15
+      },
+      "SHOP003": {
+        "BCA": 79.32,
+        "Cash": 20.46,
+        "GoFood": 0.23
+      }
+    }
+  }
+}
