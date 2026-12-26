@@ -1,6 +1,6 @@
 # TABLE / SIGNAL · 多门店餐饮销售回测
 
-D 原型使用远端 [B · 0f5524c](https://github.com/yyz-b/restaurant-sales-forecasting/tree/0f5524c8c8891e3545b89410c6ea883e83411bac) 的岭回归和 [C · 81c8b9e](https://github.com/yyz-b/restaurant-sales-forecasting/tree/81c8b9e817d0dfc342a21f971394b29b650ab6d9) 的 Logistic 主模型。建模输入为 A 的正式日表。只开放 2025-08-21 至 09-30 三家门店共 123 条逐日回测，不包含独立实验模型。
+D 原型接入 B/C 模型，分别使用 [B 的岭回归模型 · 0f5524c](https://github.com/yyz-b/restaurant-sales-forecasting/tree/0f5524c8c8891e3545b89410c6ea883e83411bac) 和 [C 的 Logistic 回归模型 · 81c8b9e](https://github.com/yyz-b/restaurant-sales-forecasting/tree/81c8b9e817d0dfc342a21f971394b29b650ab6d9)。建模输入为 A 的正式日表。只开放 2025-08-21 至 09-30 三家门店共 123 条逐日回测，不包含独立实验模型。
 
 ![工作台](docs/screenshots/forecast.png)
 

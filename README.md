@@ -2,7 +2,7 @@
 
 统计分析与建模课程小组项目。基于真实餐饮 POS 交易记录，研究不同门店的销售规律，构建日销售额回归模型和高销售日分类模型，并开发用于分析与预测展示的原型系统。
 
-**D 分支已提供可运行的 [Streamlit 原型](d_dashboard/README.md)。** 使用远端 B、C 主模型在三家门店的 123 条测试记录上逐日回测。可直接查看[工作台截图](d_dashboard/docs/screenshots/forecast.png)与[验收记录](d_dashboard/docs/演示与验收.md)。分类模型漏掉了测试期全部 8 个高峰，仅供教学回测。
+**D 分支已提供可运行的 [Streamlit 原型](d_dashboard/README.md)。** 原型使用 B/C 模型，对三家门店的 123 条测试记录逐日回测。可直接查看[工作台截图](d_dashboard/docs/screenshots/forecast.png)与[验收记录](d_dashboard/docs/演示与验收.md)。分类模型漏掉了测试期全部 8 个高峰，仅供教学回测。
 
 在仓库根目录使用 Python 3.12 和 PowerShell 启动离线回放。
 

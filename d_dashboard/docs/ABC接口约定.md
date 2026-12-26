@@ -1,8 +1,8 @@
-# D 与远端 B、C 的衔接
+# D 原型与 B/C 模型的接口约定
 
 ## 版本
 
-远端仓库为 [restaurant-sales-forecasting](https://github.com/yyz-b/restaurant-sales-forecasting)。2026-12-26 核对的两条分支如下。九个源码文件按 Git 对象逐个核对后放在 `upstream/code/`，提交号和文件摘要保存在 [sources.json](../upstream/sources.json)。
+下表列出 2026-12-26 核对的 B/C 模型版本，代码来自 [restaurant-sales-forecasting](https://github.com/yyz-b/restaurant-sales-forecasting)。九个源码文件按 Git 对象逐个核对后放在 `upstream/code/`，提交号和文件摘要保存在 [sources.json](../upstream/sources.json)。
 
 | 来源 | 提交 | 使用文件 |
 | --- | --- | --- |
