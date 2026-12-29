@@ -1,4 +1,4 @@
-"""Rebuild the supplied V3 scores and diagnose lag without moving any forecast dates."""
+"""Rebuild V2 scores and diagnose lag without moving any forecast dates."""
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +12,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 KEY = ["outlet", "date"]
-MODELS = ["v3", "omit_yesterday"]
+MODELS = ["v2", "omit_yesterday"]
 LOW = 0.90  # descriptive boundary, relative to each outlet's historical P75
 QUANTILE = 0.90  # optional review, calibrated only on forward training folds
 
@@ -88,11 +88,12 @@ def replay(d, fit_end):
     out["onset_route"] = onset
     out["recent_ratio"] = sales.transform(lambda a: a.shift(1).rolling(7).mean()) / q
     out["low"] = out.recent_ratio < LOW
-    out["cut"] = np.where(out.onset_route, .25, .75)
+    # Fixed at the validation F1 maximum for each route (10% to 90% in 5-point steps).
+    out["cut"] = np.where(out.onset_route, .25, .50)
     for skip, name in enumerate(MODELS):
         x = features(d, q, skip)
-        out[name] = np.nan if not skip else out["v3"].copy()
-        # Keep V3's continuation predictions fixed for the comparison.
+        out[name] = np.nan if not skip else out["v2"].copy()
+        # Keep V2's continuation predictions fixed for the comparison.
         for state in ([True] if skip else [True, False]):
             train = ready & fit & onset.eq(state)
             target = ~fit & onset.eq(state)
@@ -158,7 +159,7 @@ def main():
     # Future values are used only for the retrospective event table.
     events = r[r.label.eq(1) & r.onset_route].copy()
     for offset, col in [(-1, "previous"), (1, "next")]:
-        adjacent = r[KEY + ["split", "label", "v3", "cut", "v3_alert"]].copy()
+        adjacent = r[KEY + ["split", "label", "v2", "cut", "v2_alert"]].copy()
         adjacent["date"] -= pd.Timedelta(days=offset)
         events = events.merge(adjacent, on=KEY+["split"], how="left", validate="1:1",
                               suffixes=("", "_"+col))
