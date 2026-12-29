@@ -2,12 +2,14 @@
 
 ## 版本
 
-下表列出 2026-12-26 核对的 B/C 模型版本，代码来自 [restaurant-sales-forecasting](https://github.com/yyz-b/restaurant-sales-forecasting)。九个源码文件按 Git 对象逐个核对后放在 `upstream/code/`，提交号和文件摘要保存在 [sources.json](../upstream/sources.json)。
+下表列出 2026-12-26 核对的 B/C 模型版本，代码来自 [restaurant-sales-forecasting](https://github.com/yyz-b/restaurant-sales-forecasting)。集成后两套模型直接使用仓库根目录的 [code/](../../code/)，构建前校验 9 份源码。V1 训练与预测脚本沿用原始交付版本，提交号和文件摘要保存在 [sources.json](../upstream/sources.json)。
 
 | 来源 | 提交 | 使用文件 |
 | --- | --- | --- |
 | feat/b-regression | [0f5524c](https://github.com/yyz-b/restaurant-sales-forecasting/tree/0f5524c8c8891e3545b89410c6ea883e83411bac) | regression_features、train_regression、predict_regression、check_regression |
 | feat/role-c-peak-classification | [81c8b9e](https://github.com/yyz-b/restaurant-sales-forecasting/tree/81c8b9e817d0dfc342a21f971394b29b650ab6d9) | train_classifier、predict_classifier 和随分支提供的 A 组 prepare_data、feature_utils、verify_pipeline |
+
+C 分支后续提交 [3349379](https://github.com/yyz-b/restaurant-sales-forecasting/commit/3349379f6bd052fdc655e10f26c763de9a2e4504) 更新了 [V2 双分支实验](../../experiments/peak_lag/README.md)和诊断文档。高峰开始用 25%，延续用 50%。工作台仍回放 V1，单一预警线为 25%，原始交付清单保留实际使用的 V1 提交号。
 
 ## 联调方式
 

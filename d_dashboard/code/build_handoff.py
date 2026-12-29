@@ -13,7 +13,7 @@ import pandas as pd
 
 from dashboard.core import DEFAULT_DATA, DEFAULT_HANDOFF, load_daily, read_json, verified_raw_bytes
 from dashboard.artifacts import load_package
-from team_models import (LOCAL, MODEL_FILES, UPSTREAM, checked_history, digest, predict_pair,
+from team_models import (LOCAL, MODEL_FILES, SOURCE_DIR, UPSTREAM, checked_history, digest, predict_pair,
                          validate_sources)
 
 KEY = ["outlet", "date"]
@@ -27,7 +27,7 @@ def train(root, data, sources):
     code = root / "code"
     code.mkdir()
     for name in sources:
-        copyfile(UPSTREAM / "code" / name, code / name)
+        copyfile(SOURCE_DIR / name, code / name)
     raw = root / "data/raw"
     raw.mkdir(parents=True)
     copyfile(data / "source_manifest.json", root / "data/source_manifest.json")

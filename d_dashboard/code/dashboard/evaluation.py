@@ -96,6 +96,7 @@ def regression(root, pkg, scores, store):
 
 
 def classification(root, pkg, scores, store):
+    st.caption("工作台回放 V1 的分类结果。V2 为独立实验，高峰开始和延续的预警线分别为 25% 和 50%。")
     part = scores[scores.outlet.eq(store)]
     test = part[part.split.eq("test")]
     main = test[test.method.eq("logistic_selected")].iloc[0]

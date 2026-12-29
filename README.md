@@ -1,176 +1,121 @@
 # 多门店餐饮销售预测与经营高峰识别
 
-统计分析与建模课程小组项目。基于真实餐饮 POS 交易记录，研究不同门店的销售规律，构建日销售额回归模型和高销售日分类模型，并开发用于分析与预测展示的原型系统。
+每天打烊后，门店需要判断次日能卖多少，以及是否可能出现高销售日。我们用印度尼西亚泗水三家门店的 POS 交易记录进行逐日回测。每次预测只使用前一天打烊时已经掌握的信息。
 
-**D 分支已提供可运行的 [Streamlit 原型](d_dashboard/README.md)。** 原型使用 B/C 模型，对三家门店的 123 条测试记录逐日回测。可直接查看[工作台截图](d_dashboard/docs/screenshots/forecast.png)与[验收记录](d_dashboard/docs/演示与验收.md)。分类模型漏掉了测试期全部 8 个高峰，仅供教学回测。
+**测试期共 123 个门店日。** 岭回归相对上周同日基线将 RMSE 降低了 **26.4%**。分类模型 V1 和双分支实验 V2 都漏掉了全部 8 个高峰。工作台适合回顾预测误差，现阶段不宜据此自动安排备货或排班。
 
-在仓库根目录使用 Python 3.12 和 PowerShell 启动离线回放。
+[启动与演示](d_dashboard/README.md) · [数据字典](docs/data_dictionary.md) · [回归报告](docs/regression_report.md) · [分类评估](docs/report_section_C_draft.md) · [V2 实验](experiments/peak_lag/README.md) · [联调验收](d_dashboard/docs/演示与验收.md)
+
+## 快速启动
+
+完整克隆仓库后，在仓库根目录用 Python 3.12 和 PowerShell 运行以下命令。仓库已包含原始数据和核验过的回测记录，首次查看无需训练。
 
 ```powershell
-Set-Location d_dashboard
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run code/app.py
+py -3.12 -m venv d_dashboard/.venv
+$python = (Resolve-Path .\d_dashboard\.venv\Scripts\python.exe).Path
+& $python -m pip install -r requirements.txt
+& $python -m streamlit run d_dashboard/code/app.py
 ```
 
-如需调用模型接口，请按 [D 部分运行说明](d_dashboard/README.md)在本机重训。下文保留小组项目方案和分工。
+打开 [本地工作台](http://localhost:8501)，选择门店及 2025 年 8 月 21 日至 9 月 30 日之间的日期。可对照实际销售额、预测区间、分类概率和前七天历史。按 `Ctrl+C` 停止服务。完成安装后也可以双击 [启动系统.cmd](d_dashboard/启动系统.cmd)。
 
-## 1. 项目目标
+![预测工作台，可切换门店和日期，核对预测与实际销售额](d_dashboard/docs/screenshots/forecast.png)
 
-面向门店经营者，在一天营业结束后，利用当时已知的历史信息，预测下一天各门店的净销售额，并判断下一天是否可能成为高销售日。
+## 四个模块
 
-项目围绕三个问题展开：
-
-1. 不同门店在星期、月份和营业时段上的销售规律有哪些差异？
-2. 门店、日历特征和近期销售表现，能在多大程度上帮助预测下一天的净销售额？
-3. 能否识别高销售日，并解释哪些因素与高峰概率有关？
-
-本项目将“经营高峰”具体定义为**门店高销售日**；小时热力图用于探索历史时段规律。销售额、交易笔数和顾客人数分别处理，避免将它们混为同一个指标。
-
-## 2. 数据集
-
-### 2.1 来源与版本
-
-数据集为 **Anonymous Transactional Dataset，Version 2**，由 Mychael Maoeretz Engel、Ford Lumban Gaol、Aditya Kurniawan 和 Widodo Budiharto 发布于 Mendeley Data。
-
-- **官方页面：**[Anonymous Transactional Dataset V2](https://data.mendeley.com/datasets/kcgf45y24m/2)
-- **数据 DOI：**[10.17632/kcgf45y24m.2](https://doi.org/10.17632/kcgf45y24m.2)
-- **版本发布日期：**2026-01-21
-- **业务背景：**印度尼西亚泗水一家拥有三家门店的餐饮企业，发布方说明的交易覆盖期为 2025 年 1—9 月。
-- **数据许可：**[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- **来源与校验记录：**[data/source_manifest.json](data/source_manifest.json)
-
-原始数据已保存于 `data/raw/`。两份文件分别通过发布方提供的 SHA-256 校验，未修改原始内容。
-
-| 文件 | 记录数 | 字段数 | 文件大小 |
-| --- | ---: | ---: | ---: |
-| [Transactions.csv](data/raw/Transactions.csv) | 53,820 | 11 | 5,412,042 字节 |
-| [Products.csv](data/raw/Products.csv) | 96 | 6 | 14,976 字节 |
-| **合计** | — | — | **5,427,018 字节，约 5.43 MB** |
-
-### 2.2 主要字段
-
-交易表的实际列名如下，代码应使用这些名称：
-
-| 字段 | 含义 |
-| --- | --- |
-| `Outlet` | 门店标识 |
-| `Date`、`Time` | 交易日期与时间 |
-| `NetSales` | 净销售额，是日销售额预测的汇总基础 |
-| `Tax` | 税额 |
-| `TotalAmount` | 总收款金额，与净销售额区分使用 |
-| `ReceiptNumber` | 收据编号，用于核查交易唯一性 |
-| `Items` | 商品篮子文本，可能包含多个商品 |
-| `TotalItem` | 商品数量 |
-| `PaymentMethod` | 支付方式 |
-| `UseLoyaltyCard` | 是否使用会员卡的标识 |
-
-商品表包含 `ProductId`、`ProductName`、`Variant`、`Category`、`Price`、`Description` 六个字段。交易表与商品表的关联需要解析并核对 `Items` 文本，不能假定交易表直接包含 `ProductId` 外键。
-
-金额按业务来源使用印度尼西亚盾（IDR）口径，展示时保留明确单位。数据没有可识别同一顾客的顾客 ID，因此本项目聚焦门店经营与交易规律。
-
-### 2.3 版本核查说明
-
-所下载 V2 文件中的门店交易分布为：
-
-| 门店 | 交易记录数 |
-| --- | ---: |
-| SHOP001 | 26,250 |
-| SHOP002 | 10,817 |
-| SHOP003 | 16,753 |
-
-这一分布与原始论文中的门店分布表存在差异。项目以本地 V2 文件的实际统计为准，并保留来源和校验记录。下载完整性校验不代表已完成缺失值、异常值、重复记录和业务含义核查。
-
-## 3. 分析与建模方案
-
-### 3.1 数据预处理与探索分析
-
-
-
-### 3.2 回归任务：下一天净销售额预测
-
-
-
-### 3.3 分类任务：下一天高销售日识别
-
-
-
-### 3.4 时间验证与防止数据泄漏
-
-1. 按目标日期先后划分训练、验证和测试，所有门店共用日期边界。建议先采用约 70% / 15% / 15% 的日期比例，再根据实际覆盖情况确定边界。
-2. 编码、缩放、缺失填补、特征筛选及高峰阈值仅使用训练部分拟合。验证阶段用于模型选择，测试期用于最终评估。
-3. 预测某天时，只能使用此前已经发生的信息。目标日的销售额、税额、收款金额、交易笔数和商品篮子不能作为提前预测输入。
-4. 回测采用逐日一步预测：预测下一天之前可以更新已经发生的历史信息；不把这种设定解释为一次预测整个未来月份。
-5. 模型和基线使用相同的可评估样本，并同时报告各门店的样本量与日期范围。
-
-## 4. 原型系统
-
-原型采用 Python 与 Streamlit，以下功能分别位于经营总览、销售洞察、模型评估和预测工作台。交付与运行页记录代码版本和联调结果。
-
-| 页面 | 展示内容 |
-| --- | --- |
-| 数据概览 | 数据来源、覆盖日期、门店分布、数据字典 |
-| 预处理与探索 | 质量检查、处理前后对比、趋势与时段分析 |
-| 回归模型 | 基线对比、误差指标、残差与参数解释 |
-| 分类模型 | 高峰定义、分类指标、混淆矩阵与概率阈值 |
-| 交互预测 | 选择门店和可评估目标日，查看净销售额预测与高峰概率 |
-
-原型优先支持有完整历史信息的回测演示。超出样本范围的实际使用，需要补充近期数据并验证模型稳定性。页面中的指标和图表应来自真实实验输出。
-
-## 5. 当前目录与后续交付
-
-当前可用的核心文件：
-
-```text
-restaurant-sales-forecasting/
-├── README.md                 # 项目介绍与运行方法
-├── .gitignore
-├── 四人任务分工.md
-├── data/
-│   ├── README.md             # 来源、许可、字段与处理说明
-│   ├── source_manifest.json
-│   ├── raw/                  # 两份原始 CSV
-│   └── processed/            # 清洗、汇总后的建模数据
-├── code/                     # 数据处理、模型与系统代码
-├── docs/                     # 报告、PPT、会议记录
-└── outputs/                  # 指标、结果图表
-```
-
-
-
-## 7. 小组分工与协作
-
-| 成员 | 主要任务 | 对应交付 |
+| 成员 | 负责内容 | 代码与结果 |
 | --- | --- | --- |
-| 佘 | 数据核验、清洗、日汇总、探索分析与进度协调 | 数据准备脚本、数据字典、质量说明、探索图表 |
-| 李 | 回归基线、销售预测、模型诊断与解释 | 回归代码、误差对比、残差图、参数解释 |
-| 张 | 高峰标签、分类模型、阈值与解释 | 标签定义、分类代码、评估图表、优势比解释 |
-| 姚 | 原型页面、接口联调、运行说明与材料汇总 | 可运行系统、截图、启动说明、视频与提交包 |
+| A · 佘 | 数据预处理、特征构造、探索性分析 | [清洗脚本](code/prepare_data.py) · [日表](data/processed/daily_features.csv) · [数据核验](docs/README.md) · [探索图表](outputs/eda/figures/) |
+| B · 李 | 回归模型、参数选择、区间和诊断 | [训练脚本](code/train_regression.py) · [测试指标](output/regression_metrics.csv) · [回归系数](output/regression_coefficients.csv) · [残差图](output/regression_diagnostics.png) |
+| C · 张 | 分类模型、高峰定义、阈值选择和 V2 对照实验 | [V1 训练](code/train_classifier.py) · [优势比](outputs/classification_odds_ratios.csv) · [分类评估图](outputs/classification_evaluation.png) · [V2 复算](experiments/peak_lag/replay.py) |
+| D · 姚 | 原型设计、接口联调与改进尝试的展示 | [工作台](d_dashboard/code/app.py) · [接口约定](d_dashboard/docs/ABC接口约定.md) · [设计说明](d_dashboard/docs/系统设计说明.md) · [高峰漏报分析](docs/peak_lag_diagnosis.md) |
 
-四人分别完成本模块的报告章节、PPT 和讲解；报告、答辩与实验结果由全组复核。
+[原始分工方案](四人任务分工.md)记录项目起始安排。运行入口和结果目录以本页为准。
 
-仓库建立后，建议采用 **Issue → 任务分支 → 提交修改 → Pull Request → 另一位成员审核 → 合并** 的流程。使用各自账号保留实际提交记录，会议纪要记录决定、问题与后续任务。AI 工具的用途、采用内容及人工核验方式纳入项目报告。
+### 数据预处理
 
-## 8. 待完成事项
+[原始交易](data/raw/Transactions.csv)共 53,820 笔，包含 52,087 笔付费交易和 1,733 笔零元会员兑换。保留兑换记录，分别统计全部小票和付费小票。清洗前后净销售额差额为 0 IDR。三家门店各覆盖 272 个自然日，共 816 条门店日记录。详见[清洗摘要](outputs/cleaning_summary.json)和[数据质量报告](docs/data_quality.md)。
 
-- [x] 固定数据集 V2，下载两份原始 CSV。
-- [x] 保存来源、文件大小、记录数及 SHA-256 校验信息。
-- [ ] 完成业务口径确认、数据质量分析与日汇总。
-- [ ] 固定时间切分、特征接口和训练期高峰阈值。
-- [ ] 实现回归与分类基线，完成验证期优化及参数解释。
-- [ ] 完成最终测试评估与结果复核。
-- [x] 开发并联调原型系统，补充可复现运行说明。
-- [ ] 完成报告、PPT、不超过 5 分钟的视频及全员答辩准备。
+| 阶段 | 日期范围（2025 年） | 回归与 V1 | V2 |
+| --- | --- | ---: | ---: |
+| 训练 | 01-02 至 07-10 | 549 | 540 |
+| 验证 | 07-11 至 08-20 | 123 | 123 |
+| 测试 | 08-21 至 09-30 | 123 | 123 |
 
-## 9. 适用范围与许可
+各店使用相同的日期边界。回归和 V1 预留最初 7 天构造历史特征，V2 预留 10 天。验证和测试按日向前推进，目标日的销售额和小票数只在当天结束后才可进入下一次预测。
 
-数据来自单一企业的三家门店，研究结论需结合其地区、经营方式和时间范围解释。观察性交易数据支持关联分析和预测评价，模型系数不直接代表因果效果。
+### 回归模型
 
-原始数据按 **CC BY 4.0** 使用。公开或改编时保留作者、数据集名称、V2 版本、DOI 和许可链接，并说明清洗、汇总及特征构造等修改。数据许可与论文、项目代码的许可分别处理。
+以门店、星期、月份、历史销售额与小票数为输入，在验证期比较上周同日基线、三个普通最小二乘模型和岭回归。岭回归用 L2 惩罚限制相关特征的系数幅度。按验证集 RMSE 选定 **α = 1** 后，用训练集和验证集合并重拟合标准化器及模型。
 
-当前尚未配置项目代码许可证；确定后以根目录 `LICENSE` 文件为准。
+| 测试结果 | MAE（IDR） | RMSE（IDR） | R² |
+| --- | ---: | ---: | ---: |
+| 上周同日 | 217,293 | 281,741 | 0.732 |
+| 岭回归 | 161,396 | 207,357 | 0.855 |
 
-## 10. 参考与引用
+三家门店各自的 R² 为 −0.108、−0.100 和 0.030。整体得分很大程度上来自门店之间的销售规模差异，单店每日波动仍难预测。以验证期绝对误差的第 95 百分位构造单日经验区间，测试期覆盖 116/123 条记录。详见[逐日预测](output/regression_predictions_test.csv)。
 
-1. Engel, M. M., Gaol, F. L., Kurniawan, A., & Budiharto, W. (2026). *Anonymous Transactional Dataset* (Version 2). Mendeley Data. [https://doi.org/10.17632/kcgf45y24m.2](https://doi.org/10.17632/kcgf45y24m.2)
-2. Engel, M. M., Gaol, F. L., Kurniawan, A., & Budiharto, W. (2026). *Anonymous transactional dataset in a local food and beverages (F&B) micro-small-medium enterprise (MSME) for recommender systems*. Data in Brief, 65, 112519. [https://doi.org/10.1016/j.dib.2026.112519](https://doi.org/10.1016/j.dib.2026.112519)
+### 分类模型
+
+**高峰标签按金额定义。** 取每店训练期全部 190 天净销售额的第 75 百分位（P75），达到该金额即为高峰。SHOP001、SHOP002、SHOP003 的[固定金额线](outputs/peak_thresholds.json)分别约为 232.97、102.34、163.90 万印尼盾。
+
+**预警按模型概率触发。** 工作台使用 V1 的 Logistic 回归，概率达到 25% 即预警。V2 是独立的双分支实验，按昨日实绩选择模型，加入近期趋势、晚间付费订单和客单价等信息。两条预警线分别按验证期分支 F1 选取。
+
+| V2 分支 | 昨日净销售额 | 预警条件 |
+| --- | --- | --- |
+| 高峰开始 | 低于本店 P75 | 预测概率 ≥ **25%** |
+| 高峰延续 | 达到或超过本店 P75 | 预测概率 ≥ **50%** |
+
+| 阶段 | 方案 | 命中 | 误报 | 漏报 | ROC-AUC |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 验证 | V1 | 37 | 36 | 6 | 0.758 |
+| 验证 | V2 | 37 | 27 | 6 | 0.809 |
+| 测试 | V1 | 0 | 12 | 8 | 0.375 |
+| 测试 | V2 | 0 | 0 | 8 | 0.518 |
+
+[V1 指标](outputs/classification_metrics.csv)取 `logistic_selected` 的汇总行。[V2 指标](experiments/peak_lag/results.csv)取 `v2`、`all`、`include_review=False`，不计额外人工复核提示。V2 在测试期没有发出任何预警，无法据此认定识别能力已经改善。该时段没有真实的连续高峰，延续召回率无法估计。
+
+### 原型设计与改进尝试
+
+在工作台选 SHOP001，对照 8 月 31 日和 9 月 1 日。8 月 31 日实际达到高峰时，V1 只给出 12.63% 的概率。次日实际销售回落，V1 却升至 52.19%。[V2 逐日记录](experiments/peak_lag/predictions.csv)中对应概率为 8.62% 和 40.30%，后者低于 50% 延续线。两种模型都在高峰发生后才提高评分。
+
+![V2 在八次测试高峰当日及次日的得分与预警线](experiments/peak_lag/lag.png)
+
+下一轮可采集打烊前已确认的次日团单、预订和促销信息，保留确认时间，在新日期上按相同误报预算比较新高峰命中数。
+
+## 复现与测试
+
+以下命令在仓库根目录运行。新开 PowerShell 窗口时先重新设置 `$python`。如需使用本机模型，停止工作台后执行以下命令。
+
+```powershell
+$python = (Resolve-Path .\d_dashboard\.venv\Scripts\python.exe).Path
+& $python d_dashboard/code/build_handoff.py
+& $python -m unittest discover -s d_dashboard/tests -v
+```
+
+构建脚本按[源码清单](d_dashboard/upstream/sources.json)校验根目录 `code/` 的 9 个文件，在临时目录完成清洗、回归与 V1 训练，并逐条比对 123 个门店日的接口预测。核验通过后写入 `d_dashboard/handoff/` 和本机 `.models/`。重新启动工作台，开启“调用 B、C 接口”即可使用本机模型。直接运行测试也可检查离线回放。
+
+如需逐步生成各模块结果，依次执行以下命令。脚本会刷新对应的结果文件，V2 可独立复算。
+
+```powershell
+& $python code/prepare_data.py
+& $python code/verify_pipeline.py
+& $python code/run_eda.py
+& $python code/train_regression.py
+& $python code/check_regression.py
+& $python code/train_classifier.py
+& $python experiments/peak_lag/replay.py
+& $python experiments/peak_lag/plot.py
+& $python -m unittest discover -s experiments/peak_lag -v
+```
+
+- [data/processed/](data/processed/) 存放统一日表和小时汇总，回归与分类共用这份日表。
+- [output/](output/) 存放 B 的回归结果。[outputs/](outputs/) 存放 A 的数据核验、探索分析和 C 的 V1 分类结果。目录名沿用各模块脚本的约定。
+- [experiments/peak_lag/](experiments/peak_lag/) 独立保存 V2 逐日得分、滚动验证、对照实验和图表。
+- [d_dashboard/handoff/](d_dashboard/handoff/) 是经过摘要校验的离线回放快照。更新时运行构建脚本，避免手动改写其中的 CSV 或 JSON。
+
+## 数据来源与许可
+
+Mychael Maoeretz Engel、Ford Lumban Gaol、Aditya Kurniawan、Widodo Budiharto（2026），[Anonymous Transactional Dataset, Version 2](https://doi.org/10.17632/kcgf45y24m.2)，Mendeley Data。[数据说明论文](https://doi.org/10.1016/j.dib.2026.112519)
+
+原始数据按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权，来源和 SHA-256 见[下载清单](data/source_manifest.json)。项目保留原始文件，另行生成清洗标记、日与小时汇总、衍生特征及分析图表。

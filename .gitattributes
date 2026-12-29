@@ -1,0 +1,6 @@
+# The public POS downloads use CRLF; the pinned model scripts use LF.
+data/raw/*.csv text eol=crlf
+# The published V1 model records the byte hash of this input.
+data/processed/daily_features.csv text eol=crlf
+code/*.py text eol=lf
+*.joblib binary

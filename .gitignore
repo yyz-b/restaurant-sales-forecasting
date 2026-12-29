@@ -225,3 +225,7 @@ __marimo__/
 tmp/
 .env
 .venv/
+
+# Local reproductions of historical data, not independent input datasets.
+/data/processed/daily_features_provisional.csv
+/output/regression_daily_history.csv

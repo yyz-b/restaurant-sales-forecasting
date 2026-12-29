@@ -10,6 +10,7 @@ from dashboard.core import APP_ROOT, InputError, read_json, verified_raw_bytes
 from dashboard.artifacts import make_request, recorded_prediction, validate_result
 
 UPSTREAM = APP_ROOT / "upstream"
+SOURCE_DIR = APP_ROOT.parent / "code"
 LOCAL = APP_ROOT / ".models"
 MODEL_FILES = ("regression.joblib", "classifier.joblib")
 DAY = pd.Timedelta(days=1)
@@ -22,7 +23,10 @@ def digest(path):
 def validate_sources():
     source = read_json(UPSTREAM / "sources.json")
     for file, (_, expected) in source["files"].items():
-        if digest(UPSTREAM / "code" / file) != expected:
+        path = SOURCE_DIR / file
+        if not path.is_file():
+            raise InputError(f"缺少 {path}，请保留仓库根目录的 code 文件夹。")
+        if digest(path) != expected:
             raise InputError(f"{file} 与已核对的远端版本不一致，请检查源码。")
     return source["commits"]
 
@@ -66,7 +70,7 @@ def checked_history(daily, outlet, target, cutoff, bounds):
 
 def predict_pair(request, history, model_dir=LOCAL):
     """Called with the same store and truncated history both during build and in the UI."""
-    path = str(UPSTREAM / "code")
+    path = str(SOURCE_DIR)
     if path not in sys.path:
         sys.path.insert(0, path)
     from predict_classifier import predict_peak

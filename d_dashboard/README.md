@@ -1,6 +1,6 @@
 # TABLE / SIGNAL · 多门店餐饮销售回测
 
-D 原型接入 B/C 模型，分别使用 [B 的岭回归模型 · 0f5524c](https://github.com/yyz-b/restaurant-sales-forecasting/tree/0f5524c8c8891e3545b89410c6ea883e83411bac) 和 [C 的 Logistic 回归模型 · 81c8b9e](https://github.com/yyz-b/restaurant-sales-forecasting/tree/81c8b9e817d0dfc342a21f971394b29b650ab6d9)。建模输入为 A 的正式日表。只开放 2025-08-21 至 09-30 三家门店共 123 条逐日回测，不包含独立实验模型。
+D 原型接入 B/C 模型，分别使用 [B 的岭回归模型 · 0f5524c](https://github.com/yyz-b/restaurant-sales-forecasting/tree/0f5524c8c8891e3545b89410c6ea883e83411bac) 和 [C 的 Logistic 回归模型 · 81c8b9e](https://github.com/yyz-b/restaurant-sales-forecasting/tree/81c8b9e817d0dfc342a21f971394b29b650ab6d9)。建模输入为 A 的正式日表。只开放 2025-08-21 至 09-30 三家门店共 123 条逐日回测，分类回放使用 V1 的 25% 预警线。另见 [V2 双分支实验](../experiments/peak_lag/README.md)，高峰开始和延续的预警线分别为 25% 和 50%。V2 仅用于历史诊断。
 
 ![工作台](docs/screenshots/forecast.png)
 
@@ -12,7 +12,7 @@ D 原型接入 B/C 模型，分别使用 [B 的岭回归模型 · 0f5524c](https
 .\.venv\Scripts\python.exe -m streamlit run code/app.py
 ```
 
-在其他电脑上，克隆此分支或完整解压，保持 `data` 与 `d_dashboard` 同级。使用 Python 3.12 和 PowerShell，在仓库根目录执行以下命令。
+在其他电脑上，完整克隆或解压仓库，保留根目录的依赖清单以及同级的 `code`、`data`、`d_dashboard`。使用 Python 3.12 和 PowerShell，在仓库根目录执行以下命令。
 
 ```powershell
 Set-Location .\d_dashboard
@@ -21,7 +21,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run code/app.py
 ```
 
-此分支带有已核对的 CSV 与 JSON，可直接做离线回放。若要调用两套模型接口，先停止服务，按下节在本机重新训练。模型只保存在本机的 `.models`。不要把来源不明的 joblib 文件放入该目录。
+仓库带有已核对的 CSV 与 JSON，可直接做离线回放。若要调用两套模型接口，先停止服务，按下节在本机重新训练。模型只保存在本机的 `.models`。不要把来源不明的 joblib 文件放入该目录。
 
 若 Git 将原始 CSV 的换行转换为 LF，程序会在内存中还原 CRLF 后按发布方 SHA-256 再次核对。只有摘要一致的数据可以通过校验，工作区原始 CSV 保持不变。
 
@@ -33,7 +33,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run code/app.py
 ```
 
-构建脚本在临时目录依次执行 A 的清洗和校验、B 的回归训练和自检、C 的分类训练，再调用两个预测接口逐日核对。核对通过后更新 `handoff/` 和 `.models/`。无需访问 GitHub，亦不需要已有的 B、C 分支目录。启动后，左侧“调用 B、C 接口”开关支持切换计算和回放。
+构建脚本先校验仓库根目录 `code/` 中的 9 份共享源码，再在临时目录依次执行 A 的清洗和校验、B 的回归训练和自检、C 的分类训练，再调用两个预测接口逐日核对。核对通过后更新 `handoff/` 和 `.models/`。无需访问 GitHub，亦不需要已有的 B、C 分支目录。启动后，左侧“调用 B、C 接口”开关支持切换计算和回放。
 
 ## 演示路径
 
