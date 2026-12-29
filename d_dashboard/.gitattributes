@@ -1,0 +1,4 @@
+# Preserve the exact bytes covered by handoff/integration.json.
+handoff/**/*.csv -text whitespace=cr-at-eol
+handoff/**/*.json -text whitespace=cr-at-eol
+*.cmd text eol=crlf

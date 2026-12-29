@@ -1,0 +1,86 @@
+:root {--ink:#172f39;--sub:#546b77;--teal:#08796d;--edge:#dce5e7;--wash:#f3f7f7;--amber:#97530c}
+html, body, .stApp, input, textarea, .stApp p, .stApp h1, .stApp h2, .stApp h3 {
+ font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;
+}
+.stApp, [data-testid=stHeader] {background:var(--wash);color:var(--ink)}
+[data-testid=stHeader] {height:2.9rem;background:transparent}
+[data-testid=stMainBlockContainer] {max-width:1470px;padding:2.7rem clamp(1.6rem,3.4vw,4rem) 3rem}
+.stApp h1 {font-size:1.85rem;font-weight:750;letter-spacing:-.025em;padding:0}
+.stApp h2 {font-size:1.26rem;letter-spacing:-.01em}
+.stApp h3 {font-size:1.07rem;letter-spacing:0;padding:.1rem 0}
+[data-testid=stSidebar] {background:white;border-right:1px solid var(--edge)}
+[data-testid=stSidebarUserContent] {padding:0 .5rem 1.5rem}
+[data-testid=stSidebar] hr {margin:.4rem 0}
+[data-testid=stSidebar] [role=radiogroup] {gap:.32rem}
+[data-testid=stSidebar] [role=radiogroup] label {
+  width:100%;padding:.65rem .85rem;min-height:46px;margin:0;border-radius:9px;cursor:pointer;
+  align-items:center;color:#425967;transition:background .18s;
+}
+[data-testid=stSidebar] [role=radiogroup] label p {font-weight:500;font-size:.97rem}
+[data-testid=stSidebar] [role=radiogroup] label:hover {background:#f3f7f7}
+[data-testid=stSidebar] [role=radiogroup] label:has(:checked) {background:#e0f3ef;color:#006759}
+[data-testid=stSidebar] [role=radiogroup] label:has(:checked) p {font-weight:700}
+[data-testid=stSidebar] [role=radiogroup] label:has(:focus-visible) {outline:2px solid var(--teal)}
+[data-testid=stSidebar] [role=radiogroup] label>div>div:first-child {display:none}
+[data-testid=stSidebar] [role=radiogroup] label [role=img] {font-size:20px!important;vertical-align:middle}
+[data-testid=stSidebar] [role=radiogroup]>div {width:100%}
+[data-testid=stSidebar] [data-testid=stExpander] {background:white;border-color:var(--edge)}
+[data-testid=stVerticalBlockBorderWrapper], [data-testid=stLayoutWrapper]>[data-testid=stVerticalBlock][data-test-wrap=false],
+[data-testid=stMetric][data-border=true], [data-testid=stForm] {
+  border-color:var(--edge)!important;border-radius:14px!important;background:#fff
+}
+[data-testid=stMetricValue] {font-size:clamp(1.38rem,2.1vw,2rem);line-height:1.25;letter-spacing:-.035em;font-weight:650}
+[data-testid=stMetricLabel] p,[data-testid=stCaptionContainer] p {color:var(--sub)!important}
+[data-testid=stMetricLabel] p {font-size:.91rem}
+[data-testid=stWidgetLabel] p {font-weight:550;color:#405761}
+[data-testid=stDateInput] input {font-variant-numeric:tabular-nums}
+[data-testid=stSelectbox] [data-baseweb=select]>div, [data-testid=stDateInput] [data-baseweb=base-input] {
+ min-height:42px;background:#f3f7f8;
+}
+.brand {display:flex;align-items:center;gap:11px;margin:0 0 1.45rem}
+.brand-symbol {width:42px;height:42px;background:#08796d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16v6a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7zM20 12h2a3 3 0 0 1 0 6h-2M7 7V5m5 2V2m5 5V4'/%3E%3C/svg%3E") center/28px no-repeat;border-radius:13px;display:grid;place-items:center}
+.brand-title {font-size:1.03rem;font-weight:800;letter-spacing:.035em;line-height:1.4}
+.brand-sub {font-size:.82rem;color:var(--sub);margin-top:2px}
+.nav-title {color:var(--sub);font-size:.8rem;letter-spacing:.08em;font-weight:600;margin:0 0 -.4rem .8rem}
+.status {font-size:.83rem;line-height:2.15;color:var(--sub);padding:0 .75rem}
+.status b {color:var(--ink);font-weight:600}
+.status span {color:#076f60;float:right}
+.status span.wait {color:var(--amber)}
+.page-head {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.25rem}
+.page-head h1 {margin:0}
+.page-sub {color:var(--sub);font-size:.95rem;line-height:1.65;margin-top:.4rem}
+.tag {font-size:.82rem;color:#07675d;font-weight:600;background:#e0f3ef;border-radius:7px;
+ padding:.36rem .65rem;display:inline-block}
+.metric-note {font-size:.86rem;color:var(--sub);line-height:1.6;margin-top:-.45rem}
+.metric-note {display:flex;align-items:center;gap:14px}
+.bar {flex:1;display:flex;position:relative;height:6px;background:#e5edef;border-radius:6px}
+.bar i {display:block;height:100%;border-radius:6px;background:var(--teal)}
+.bar b {position:absolute;height:14px;top:-4px;width:2px;background:#ad5c06}
+.compare {display:flex;justify-content:space-between;gap:.75rem;font-size:.90rem;
+ padding:.67rem 0;border-bottom:1px solid #e9eef0;color:var(--sub);flex-wrap:wrap}
+.compare b {color:var(--ink);font-weight:650}
+.compare:last-child {border:none}
+.insight,.caution {font-size:.92rem;line-height:1.65;border-left:3px solid #08796d;
+ background:#e8f5f2;color:#164e49;border-radius:0 9px 9px 0;padding:.8rem 1rem}
+.caution {background:#fff3df;color:#7e490f;border-color:#cb8425}
+.footer {font-size:.8rem;color:var(--sub);border-top:1px solid var(--edge);margin-top:1.2rem;padding-top:1rem}
+button:focus-visible,a:focus-visible {outline:3px solid var(--teal)!important;outline-offset:3px}
+@media(max-width:760px) {
+ [data-testid=stMainBlockContainer] {padding:3.6rem .95rem 2rem}
+ .stApp h1 {font-size:1.6rem}
+ [data-testid=stMetricValue] {font-size:1.7rem}
+ .page-head {gap:.3rem}
+}
+@media(prefers-reduced-motion:reduce) {* {animation:none!important;transition:none!important}}
+
+[data-testid=stCaptionContainer], [data-testid=stCaptionContainer] p, [data-testid=stMarkdown]>div:has([data-testid=stCaptionContainer]) {color:var(--sub)!important;opacity:1!important}
+[data-testid=stVerticalBlock][data-test-wrap=false]:has(> [data-testid=stElementContainer] [data-testid=stMetric]) {padding:1.12rem!important}
+[data-testid=stSidebar] [data-testid=stSidebarHeader] {height:3rem}
+[data-testid=stMain] [data-testid=stBaseButton-secondary], [data-testid=stDownloadButton] button {min-height:44px}
+[data-testid=stMetricValue] {color:var(--ink)}
+@media(min-width:761px) and (max-width:1120px) {
+ [data-testid=stMainBlockContainer] {padding:3.5rem 1.2rem 2rem}
+ [data-testid=stMain] [data-testid=stHorizontalBlock] {flex-wrap:wrap}
+ [data-testid=stMain] [data-testid=stColumn] {min-width:min(175px,100%)}
+ .compare {padding:.4rem 0}
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "model_name": "请填入实际模型名称",
+  "model_version": "请填入版本",
+  "training_end": null,
+  "evaluation_start": null,
+  "evaluation_end": null,
+  "evaluation_split": "test",
+  "metrics": {"precision": null, "recall": null, "f1": null, "roc_auc": null},
+  "notes": "请说明真实标签阈值、概率阈值、评估样本和未定义指标"
+}

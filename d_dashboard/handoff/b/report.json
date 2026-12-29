@@ -1,0 +1,16 @@
+{
+  "evaluation_start": "2025-08-21",
+  "evaluation_end": "2025-09-30",
+  "evaluation_split": "test",
+  "model_name": "岭回归",
+  "model_version": "0.2.0",
+  "training_end": "2025-08-20",
+  "method": "ridge_full",
+  "alpha": 1.0,
+  "interval_label": "单日经验预测区间（验证期绝对误差 P95）",
+  "metrics": {
+    "mae": 161395.66284183585,
+    "rmse": 207357.39504353507,
+    "r2": 0.8549935347446516
+  }
+}

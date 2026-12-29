@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "model_name": "请填入实际模型名称",
+  "model_version": "请填入版本",
+  "training_end": null,
+  "evaluation_start": null,
+  "evaluation_end": null,
+  "evaluation_split": "test",
+  "metrics": {"mae": null, "rmse": null, "r2": null},
+  "notes": "请说明评估样本、优化对照与局限"
+}

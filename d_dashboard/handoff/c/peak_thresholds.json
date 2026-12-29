@@ -1,0 +1,17 @@
+{
+  "SHOP001": {
+    "sales_threshold": 2329729.74225,
+    "probability_threshold": 0.25,
+    "threshold_version": "peak-p75-v1"
+  },
+  "SHOP002": {
+    "sales_threshold": 1023423.429,
+    "probability_threshold": 0.25,
+    "threshold_version": "peak-p75-v1"
+  },
+  "SHOP003": {
+    "sales_threshold": 1638963.976,
+    "probability_threshold": 0.25,
+    "threshold_version": "peak-p75-v1"
+  }
+}
