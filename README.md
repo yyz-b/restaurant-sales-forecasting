@@ -14,10 +14,10 @@
 py -3.12 -m venv d_dashboard/.venv
 $python = (Resolve-Path .\d_dashboard\.venv\Scripts\python.exe).Path
 & $python -m pip install -r requirements.txt
-& $python -m streamlit run d_dashboard/code/app.py
+.\d_dashboard\启动系统.cmd
 ```
 
-打开 [本地工作台](http://localhost:8501)，选择门店及 2025 年 8 月 21 日至 9 月 30 日之间的日期。可对照实际销售额、预测区间、分类概率和前七天历史。按 `Ctrl+C` 停止服务。完成安装后也可以双击 [启动系统.cmd](d_dashboard/启动系统.cmd)。
+启动脚本会切换到工作台目录，加载本地配置并打开浏览器。在[本地工作台](http://127.0.0.1:8501)选择门店及 2025 年 8 月 21 日至 9 月 30 日之间的日期。可对照实际销售额、预测区间、分类概率和前七天历史。按 `Ctrl+C` 停止服务。完成安装后也可以双击 [启动系统.cmd](d_dashboard/启动系统.cmd)。
 
 ![预测工作台，可切换门店和日期，核对预测与实际销售额](d_dashboard/docs/screenshots/forecast.png)
 
@@ -93,7 +93,7 @@ $python = (Resolve-Path .\d_dashboard\.venv\Scripts\python.exe).Path
 & $python -m unittest discover -s d_dashboard/tests -v
 ```
 
-构建脚本按[源码清单](d_dashboard/upstream/sources.json)校验根目录 `code/` 的 9 个文件，在临时目录完成清洗、回归与 V1 训练，并逐条比对 123 个门店日的接口预测。核验通过后写入 `d_dashboard/handoff/` 和本机 `.models/`。重新启动工作台，开启“调用 B、C 接口”即可使用本机模型。直接运行测试也可检查离线回放。
+构建脚本按[源码清单](d_dashboard/upstream/sources.json)校验根目录 `code/` 的 9 个文件，在临时目录完成清洗、回归与 V1 训练，并逐条比对 123 个门店日的接口预测。核验通过后写入 `d_dashboard/handoff/` 和本机 `.models/`。重新启动工作台，开启“调用 B、C 接口”即可使用本机模型。如需只检查离线回放，可在首次构建前直接运行上述测试命令。
 
 如需逐步生成各模块结果，依次执行以下命令。脚本会刷新对应的结果文件，V2 可独立复算。
 
@@ -113,6 +113,15 @@ $python = (Resolve-Path .\d_dashboard\.venv\Scripts\python.exe).Path
 - [output/](output/) 存放 B 的回归结果。[outputs/](outputs/) 存放 A 的数据核验、探索分析和 C 的 V1 分类结果。目录名沿用各模块脚本的约定。
 - [experiments/peak_lag/](experiments/peak_lag/) 独立保存 V2 逐日得分、滚动验证、对照实验和图表。
 - [d_dashboard/handoff/](d_dashboard/handoff/) 是经过摘要校验的离线回放快照。更新时运行构建脚本，避免手动改写其中的 CSV 或 JSON。
+
+### 核验标准
+
+| 检查项 | 预期结果 |
+| --- | --- |
+| 数据处理 | 8 项检查全部通过，含金额对账、时间切分、历史窗口和防泄漏测试 |
+| 回归预测 | 123 条逐日预测与离线结果一致，6 项异常输入检查通过 |
+| 工作台 | 离线回放和本机重训后均应通过同一组 21 项测试 |
+| V2 | 3 项测试核对前一日分支选择、25% 与 50% 两条预警线，以及逐日决策与汇总结果 |
 
 ## 数据来源与许可
 
