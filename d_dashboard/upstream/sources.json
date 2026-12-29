@@ -1,0 +1,45 @@
+{
+  "repository": "https://github.com/yyz-b/restaurant-sales-forecasting",
+  "commits": {
+    "B": "0f5524c8c8891e3545b89410c6ea883e83411bac",
+    "C": "81c8b9e817d0dfc342a21f971394b29b650ab6d9"
+  },
+  "files": {
+    "check_regression.py": [
+      "B",
+      "e4ce174e5eefd555a8c57c2716dfaae72c32e3f57361cf961d32c4f588178bbe"
+    ],
+    "feature_utils.py": [
+      "C",
+      "839b204419f8da06d651d7207d78f7bda223f4b8af131e1a10c16397e6d4ea04"
+    ],
+    "predict_classifier.py": [
+      "C",
+      "fd635e1393ef6ab318a965b99e945f018ded9e606d79c46b74e6fa18f5d0b53c"
+    ],
+    "predict_regression.py": [
+      "B",
+      "a74c077d15168435a7cdd8e2f9314ae76da6a0cf1bfce0d687369fbef8f46135"
+    ],
+    "prepare_data.py": [
+      "C",
+      "68df43363a797fb8a72ded64108af1eba4d95b30cc1a8f0677436447825fc0be"
+    ],
+    "regression_features.py": [
+      "B",
+      "3c3fcaec18559aa043e41fc1018bc3a5a4fb213ce2e0dfcc6e37f0fd5787f7fd"
+    ],
+    "train_classifier.py": [
+      "C",
+      "42388de810e311bd95e9e21934c50dae10f3b1852ab28d651a7ac48941f28b0e"
+    ],
+    "train_regression.py": [
+      "B",
+      "ac27e7f207d85e50b49625723b04d58bf22d8b2e295ca203f88f2bcf31ff8dbc"
+    ],
+    "verify_pipeline.py": [
+      "C",
+      "0be48d0befb109606104fa326d3aef7e22eb6db04dfa00392a5e8046477a3a84"
+    ]
+  }
+}
